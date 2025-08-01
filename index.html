@@ -1,0 +1,2077 @@
+    <!DOCTYPE html>
+    <html lang="pt-BR">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>IA-DNA Scan - Teste de Extinção por IA</title>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: 'Inter', sans-serif;
+                line-height: 1.6;
+                color: #333;
+                overflow-x: hidden;
+            }
+
+            .container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 20px;
+            }
+
+            /* Hero Section */
+            .hero-section {
+                background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+                color: white;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .hero-section::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: radial-gradient(circle at 30% 20%, rgba(255, 0, 100, 0.1) 0%, transparent 50%);
+                pointer-events: none;
+            }
+
+            .hero-content {
+                flex: 1;
+                z-index: 2;
+            }
+
+            .warning-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background: rgba(255, 50, 50, 0.2);
+                border: 1px solid #ff3232;
+                border-radius: 25px;
+                padding: 8px 16px;
+                font-size: 14px;
+                font-weight: 500;
+                margin-bottom: 30px;
+                animation: pulse 2s infinite;
+            }
+
+            @keyframes pulse {
+
+                0%,
+                100% {
+                    opacity: 1;
+                }
+
+                50% {
+                    opacity: 0.7;
+                }
+            }
+
+            .warning-icon {
+                font-size: 16px;
+            }
+
+            .video-container {
+                width: 100%;
+                max-width: 560px;
+                margin: 0 auto 30px;
+                position: relative;
+                padding-bottom: 56.25%;
+                height: 0;
+                overflow: hidden;
+                border-radius: 12px;
+            }
+
+            .video-container iframe {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                border-radius: 12px;
+            }
+
+            .hero-title {
+                font-size: clamp(2.5rem, 5vw, 4rem);
+                font-weight: 700;
+                line-height: 1.1;
+                margin-bottom: 20px;
+            }
+
+            .highlight {
+                color: #ff3232;
+            }
+
+            .ai-text {
+                background: linear-gradient(45deg, #00d4ff, #ff0080);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+                color: #b0b0b0;
+                margin-bottom: 40px;
+                max-width: 600px;
+            }
+
+            .cta-container {
+                margin-bottom: 40px;
+            }
+
+            .cta-button {
+                display: inline-flex;
+                flex-direction: column;
+                align-items: center;
+                background: linear-gradient(45deg, #ff0080, #ff3232);
+                color: white;
+                border: none;
+                border-radius: 12px;
+                padding: 20px 40px;
+                font-size: 1.1rem;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                text-decoration: none;
+                box-shadow: 0 10px 30px rgba(255, 0, 128, 0.3);
+            }
+
+            .cta-button:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 15px 40px rgba(255, 0, 128, 0.4);
+            }
+
+            .button-subtext {
+                font-size: 0.9rem;
+                font-weight: 400;
+                opacity: 0.9;
+                margin-top: 4px;
+            }
+
+            .cta-button-large {
+                font-size: 1.3rem;
+                padding: 25px 50px;
+            }
+
+            .social-proof {
+                display: flex;
+                gap: 40px;
+                flex-wrap: wrap;
+            }
+
+            .proof-item {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .proof-number {
+                font-size: 1.8rem;
+                font-weight: 700;
+                color: #00d4ff;
+            }
+
+            .proof-text {
+                font-size: 0.9rem;
+                color: #888;
+            }
+
+            /* Hero Visual */
+            .hero-visual {
+                flex: 1;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                position: relative;
+            }
+
+            .dna-scanner {
+                width: 300px;
+                height: 400px;
+                position: relative;
+                border: 2px solid rgba(0, 212, 255, 0.3);
+                border-radius: 20px;
+                overflow: hidden;
+            }
+
+            .scanner-line {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 2px;
+                background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+                animation: scan 3s infinite;
+            }
+
+            @keyframes scan {
+                0% {
+                    transform: translateY(0);
+                }
+
+                100% {
+                    transform: translateY(396px);
+                }
+            }
+
+            .dna-helix {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 100px;
+                height: 200px;
+            }
+
+            .helix-strand {
+                position: absolute;
+                width: 4px;
+                height: 100%;
+                background: linear-gradient(to bottom, #ff0080, #00d4ff);
+                border-radius: 2px;
+                animation: rotate 4s infinite linear;
+            }
+
+            .helix-strand:nth-child(1) {
+                left: 20px;
+            }
+
+            .helix-strand:nth-child(2) {
+                right: 20px;
+                animation-delay: -2s;
+            }
+
+            @keyframes rotate {
+                0% {
+                    transform: rotateY(0deg);
+                }
+
+                100% {
+                    transform: rotateY(360deg);
+                }
+            }
+
+            /* Risk Section */
+            .risk-section {
+                padding: 80px 0;
+                background: #f8f9fa;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+                font-weight: 700;
+                text-align: center;
+                margin-bottom: 60px;
+                color: #1a1a1a;
+            }
+
+            .risk-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 30px;
+            }
+
+            .risk-card {
+                background: white;
+                padding: 30px;
+                border-radius: 16px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s ease;
+            }
+
+            .risk-card:hover {
+                transform: translateY(-5px);
+            }
+
+            .risk-icon {
+                font-size: 2.5rem;
+                margin-bottom: 20px;
+                display: block;
+            }
+
+            .risk-card h3 {
+                font-size: 1.3rem;
+                font-weight: 600;
+                margin-bottom: 15px;
+                color: #1a1a1a;
+            }
+
+            .risk-card p {
+                color: #666;
+                line-height: 1.6;
+            }
+
+            /* Modal Styles */
+            .modal-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.8);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 1000;
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+            }
+
+            .modal-overlay.active {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .modal {
+                background: white;
+                border-radius: 16px;
+                width: 90%;
+                max-width: 600px;
+                max-height: 90vh;
+                overflow-y: auto;
+                transform: scale(0.9);
+                transition: transform 0.3s ease;
+            }
+
+            .modal-overlay.active .modal {
+                transform: scale(1);
+            }
+
+            .modal-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 20px 30px;
+                border-bottom: 1px solid #eee;
+            }
+
+            .modal-header h3 {
+                font-size: 1.4rem;
+                font-weight: 600;
+                color: #1a1a1a;
+            }
+
+            .modal-close {
+                background: none;
+                border: none;
+                font-size: 1.5rem;
+                cursor: pointer;
+                color: #666;
+                padding: 0;
+                width: 30px;
+                height: 30px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .modal-content {
+                padding: 30px;
+            }
+
+            .progress-bar {
+                width: 100%;
+                height: 6px;
+                background: #eee;
+                border-radius: 3px;
+                margin-bottom: 30px;
+                overflow: hidden;
+            }
+
+            .progress-fill {
+                height: 100%;
+                background: linear-gradient(45deg, #ff0080, #00d4ff);
+                width: 0%;
+                transition: width 0.3s ease;
+            }
+
+            .question-container {
+                text-align: center;
+            }
+
+            .question-title {
+                font-size: 1.3rem;
+                font-weight: 600;
+                margin-bottom: 20px;
+                color: #1a1a1a;
+            }
+
+            .question-input {
+                width: 100%;
+                padding: 15px;
+                border: 2px solid #eee;
+                border-radius: 8px;
+                font-size: 1rem;
+                margin-bottom: 20px;
+                transition: border-color 0.3s ease;
+            }
+
+            .question-input:focus {
+                outline: none;
+                border-color: #00d4ff;
+            }
+
+            .question-select {
+                width: 100%;
+                padding: 15px;
+                border: 2px solid #eee;
+                border-radius: 8px;
+                font-size: 1rem;
+                margin-bottom: 20px;
+                background: white;
+            }
+
+            .question-buttons {
+                display: flex;
+                gap: 15px;
+                justify-content: center;
+                margin-top: 30px;
+            }
+
+            .btn {
+                padding: 12px 25px;
+                border: none;
+                border-radius: 8px;
+                font-size: 1rem;
+                font-weight: 500;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .btn-primary {
+                background: linear-gradient(45deg, #ff0080, #00d4ff);
+                color: white;
+            }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+            }
+
+            .btn-secondary {
+                background: #f8f9fa;
+                color: #666;
+                border: 2px solid #eee;
+            }
+
+            .btn-secondary:hover {
+                background: #eee;
+            }
+
+            /* Urgency Section */
+            .urgency-section {
+                padding: 80px 0;
+                background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+                color: white;
+                text-align: center;
+            }
+
+            .urgency-content h2 {
+                font-size: 2.5rem;
+                font-weight: 700;
+                margin-bottom: 40px;
+            }
+
+            .countdown-visual {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 30px;
+                margin-bottom: 30px;
+                flex-wrap: wrap;
+            }
+
+            .countdown-item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .countdown-number {
+                font-size: 3rem;
+                font-weight: 700;
+                color: #ff3232;
+            }
+
+            .countdown-label {
+                font-size: 1rem;
+                color: #888;
+            }
+
+            .countdown-arrow {
+                font-size: 2rem;
+                color: #00d4ff;
+            }
+
+            .urgency-text {
+                font-size: 1.2rem;
+                max-width: 600px;
+                margin: 0 auto;
+                color: #b0b0b0;
+            }
+
+            /* Solution Section */
+            .solution-section {
+                padding: 80px 0;
+                background: white;
+            }
+
+            .solution-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 40px;
+            }
+
+            .solution-step {
+                text-align: center;
+                padding: 30px;
+            }
+
+            .step-number {
+                width: 60px;
+                height: 60px;
+                background: linear-gradient(45deg, #ff0080, #00d4ff);
+                color: white;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.5rem;
+                font-weight: 700;
+                margin: 0 auto 20px;
+            }
+
+            .solution-step h3 {
+                font-size: 1.4rem;
+                font-weight: 600;
+                margin-bottom: 15px;
+                color: #1a1a1a;
+            }
+
+            .solution-step p {
+                color: #666;
+                line-height: 1.6;
+            }
+
+            /* Testimonials Section */
+            .testimonials-section {
+                padding: 80px 0;
+                background: #f8f9fa;
+            }
+
+            .testimonials-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                gap: 30px;
+            }
+
+            .testimonial-card {
+                background: white;
+                padding: 30px;
+                border-radius: 16px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+                position: relative;
+            }
+
+            .testimonial-content {
+                margin-bottom: 20px;
+            }
+
+            .testimonial-content p {
+                font-style: italic;
+                color: #333;
+                line-height: 1.6;
+            }
+
+            .testimonial-author {
+                margin-bottom: 15px;
+            }
+
+            .testimonial-author strong {
+                display: block;
+                color: #1a1a1a;
+                font-weight: 600;
+            }
+
+            .testimonial-author span {
+                color: #666;
+                font-size: 0.9rem;
+            }
+
+            .risk-score {
+                font-weight: 600;
+                color: #1a1a1a;
+            }
+
+            .score-high {
+                color: #ff6b35;
+            }
+
+            .score-critical {
+                color: #ff3232;
+            }
+
+            /* Final CTA Section */
+            .final-cta-section {
+                padding: 100px 0;
+                background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+                color: white;
+                text-align: center;
+            }
+
+            .final-cta-content h2 {
+                font-size: 2.8rem;
+                font-weight: 700;
+                margin-bottom: 20px;
+            }
+
+            .final-cta-subtitle {
+                font-size: 1.3rem;
+                color: #b0b0b0;
+                margin-bottom: 40px;
+                max-width: 700px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .urgency-indicators {
+                display: flex;
+                justify-content: center;
+                gap: 40px;
+                margin-bottom: 40px;
+                flex-wrap: wrap;
+            }
+
+            .urgency-item {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                max-width: 200px;
+            }
+
+            .urgency-icon {
+                font-size: 2rem;
+                color: #00d4ff;
+            }
+
+            .urgency-text {
+                text-align: left;
+            }
+
+            .urgency-text strong {
+                display: block;
+                font-size: 1.1rem;
+                margin-bottom: 4px;
+            }
+
+            .cta-final {
+                animation: pulse-glow 2s infinite;
+            }
+
+            @keyframes pulse-glow {
+
+                0%,
+                100% {
+                    box-shadow: 0 10px 30px rgba(255, 0, 128, 0.3);
+                }
+
+                50% {
+                    box-shadow: 0 15px 50px rgba(255, 0, 128, 0.6);
+                }
+            }
+
+            .final-warning {
+                margin-top: 30px;
+                padding: 20px;
+                background: rgba(255, 50, 50, 0.1);
+                border: 1px solid rgba(255, 50, 50, 0.3);
+                border-radius: 12px;
+                max-width: 600px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .final-warning p {
+                font-size: 0.9rem;
+                color: #ff9999;
+                margin: 0;
+            }
+
+            .guarantee {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 15px;
+                margin-top: 30px;
+            }
+
+            .guarantee-icon {
+                font-size: 1.5rem;
+                color: #00d4ff;
+            }
+
+            .guarantee-text {
+                text-align: left;
+            }
+
+            /* HTML5 Video Styles */
+            .html5-video-container {
+                width: 100%;
+                max-width: 560px;
+                margin: 0 auto 30px;
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 12px;
+                overflow: hidden;
+                backdrop-filter: blur(10px);
+            }
+
+            .video-wrapper {
+                position: relative;
+                width: 100%;
+                padding-bottom: 56.25%;
+                height: 0;
+                overflow: hidden;
+            }
+
+            .interactive-video {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 12px;
+            }
+
+            .video-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.7);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+                transition: opacity 0.3s ease;
+                z-index: 10;
+            }
+
+            .video-overlay.hidden {
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            .play-button-container {
+                text-align: center;
+            }
+
+            .speaker-play-button {
+                background: linear-gradient(45deg, #ff0080, #00d4ff);
+                border: none;
+                border-radius: 50%;
+                width: 80px;
+                height: 80px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                position: relative;
+                margin-bottom: 20px;
+                box-shadow: 0 10px 30px rgba(255, 0, 128, 0.3);
+            }
+
+            .speaker-play-button:hover {
+                transform: scale(1.1);
+                box-shadow: 0 15px 40px rgba(255, 0, 128, 0.5);
+            }
+
+            .speaker-icon {
+                position: relative;
+                width: 100%;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .speaker-cone {
+                width: 20px;
+                height: 20px;
+                background: white;
+                clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 80%);
+                position: relative;
+                z-index: 2;
+            }
+
+            .speaker-cone::before {
+                content: '';
+                position: absolute;
+                left: -8px;
+                top: 25%;
+                width: 8px;
+                height: 50%;
+                background: white;
+                border-radius: 2px 0 0 2px;
+            }
+
+            .sound-waves {
+                position: absolute;
+                right: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+
+            .wave {
+                position: absolute;
+                border: 2px solid white;
+                border-left: none;
+                border-radius: 0 50px 50px 0;
+                opacity: 0;
+                animation: wave-pulse 2s infinite;
+            }
+
+            .wave-1 {
+                width: 8px;
+                height: 8px;
+                right: 0;
+                top: -4px;
+                animation-delay: 0s;
+            }
+
+            .wave-2 {
+                width: 12px;
+                height: 12px;
+                right: -2px;
+                top: -6px;
+                animation-delay: 0.3s;
+            }
+
+            .wave-3 {
+                width: 16px;
+                height: 16px;
+                right: -4px;
+                top: -8px;
+                animation-delay: 0.6s;
+            }
+
+            @keyframes wave-pulse {
+
+                0%,
+                100% {
+                    opacity: 0;
+                    transform: scale(0.8);
+                }
+
+                50% {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
+
+            .play-instruction {
+                color: white;
+                font-size: 1rem;
+                font-weight: 500;
+                margin: 0;
+            }
+
+            .custom-controls {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+                padding: 20px 15px 15px;
+                opacity: 0;
+                transition: opacity 0.3s ease;
+                z-index: 5;
+            }
+
+            .video-wrapper:hover .custom-controls {
+                opacity: 1;
+            }
+
+            .progress-container {
+                margin-bottom: 10px;
+            }
+
+            .progress-bar-video {
+                width: 100%;
+                height: 4px;
+                background: rgba(255, 255, 255, 0.3);
+                border-radius: 2px;
+                cursor: pointer;
+                position: relative;
+            }
+
+            .progress-fill-video {
+                height: 100%;
+                background: linear-gradient(45deg, #ff0080, #00d4ff);
+                border-radius: 2px;
+                width: 0%;
+                transition: width 0.1s ease;
+            }
+
+            .controls-buttons {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .control-btn {
+                background: none;
+                border: none;
+                color: white;
+                font-size: 1.2rem;
+                cursor: pointer;
+                padding: 5px;
+                border-radius: 4px;
+                transition: background 0.3s ease;
+            }
+
+            .control-btn:hover {
+                background: rgba(255, 255, 255, 0.2);
+            }
+
+            .time-display {
+                color: white;
+                font-size: 0.9rem;
+                font-weight: 500;
+            }
+
+            .volume-container {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .volume-slider {
+                width: 60px;
+                height: 4px;
+                background: rgba(255, 255, 255, 0.3);
+                border-radius: 2px;
+                outline: none;
+                cursor: pointer;
+            }
+
+            .volume-slider::-webkit-slider-thumb {
+                appearance: none;
+                width: 12px;
+                height: 12px;
+                background: #00d4ff;
+                border-radius: 50%;
+                cursor: pointer;
+            }
+
+            .volume-slider::-moz-range-thumb {
+                width: 12px;
+                height: 12px;
+                background: #00d4ff;
+                border-radius: 50%;
+                cursor: pointer;
+                border: none;
+            }
+
+            .video-description {
+                padding: 20px;
+                text-align: center;
+            }
+
+            .video-description h3 {
+                color: white;
+                font-size: 1.2rem;
+                font-weight: 600;
+                margin-bottom: 10px;
+            }
+
+            .video-description p {
+                color: #b0b0b0;
+                font-size: 0.95rem;
+                line-height: 1.5;
+                margin: 0;
+            }
+
+            /* Responsive Design */
+            @media (max-width: 768px) {
+                .hero-section {
+                    text-align: center;
+                    padding: 60px 0;
+                }
+
+                .hero-content {
+                    margin-bottom: 40px;
+                }
+
+                .hero-visual {
+                    display: none;
+                }
+
+                .social-proof {
+                    justify-content: center;
+                }
+
+                .risk-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .countdown-visual {
+                    flex-direction: column;
+                    gap: 20px;
+                }
+
+                .countdown-arrow {
+                    transform: rotate(90deg);
+                }
+
+                .testimonials-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .solution-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .urgency-indicators {
+                    flex-direction: column;
+                    gap: 20px;
+                }
+
+                .urgency-item {
+                    max-width: none;
+                    justify-content: center;
+                }
+
+                .final-cta-content h2 {
+                    font-size: 2.2rem;
+                }
+
+                .question-buttons {
+                    flex-direction: column;
+                }
+
+                .modal {
+                    width: 95%;
+                    margin: 20px;
+                }
+
+                .modal-content {
+                    padding: 20px;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .hero-title {
+                    font-size: 2rem;
+                }
+
+                .section-title {
+                    font-size: 2rem;
+                }
+
+                .cta-button {
+                    padding: 18px 30px;
+                    font-size: 1rem;
+                }
+
+                .cta-button-large {
+                    padding: 20px 35px;
+                    font-size: 1.1rem;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="warning-badge">
+                        <span class="warning-icon">⚠️</span>
+                        <span>ALERTA CRÍTICO: Seu negócio pode estar em risco</span>
+                    </div>
+
+                   <!-- <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/PkC893U0hlI"
+                            title="IA-DNA Scan - Diagnóstico de Extinção" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen></iframe>
+                    </div> -->
+
+                    <!-- Segundo Vídeo HTML5 com Controles Interativos -->
+                    <div class="html5-video-container">
+                        <div class="video-wrapper">
+                            <video id="interactiveVideo" class="interactive-video" preload="metadata"
+                                poster="https://via.placeholder.com/560x315/1a1a1a/ffffff?text=Clique+no+Speaker+para+Iniciar">
+                                <source
+                                    src="https://d1yei2z3i6k35z.cloudfront.net/12974529/688cf4216c60a_The_AI_Extinction_Event__Is_Your_Business_at_Risk_.mp4https://d1yei2z3i6k35z.cloudfront.net/12974529/688cf4216c60a_The_AI_Extinction_Event__Is_Your_Business_at_Risk_.mp4"
+                                    type="video/mp4">
+                                <source
+                                    src="https://d1yei2z3i6k35z.cloudfront.net/12974529/688cf4216c60a_The_AI_Extinction_Event__Is_Your_Business_at_Risk_.mp4"
+                                    type="video/webm">
+                                Seu navegador não suporta vídeos HTML5.
+                            </video>
+
+                            <div class="video-overlay" id="videoOverlay">
+                                <div class="play-button-container">
+                                    <button class="speaker-play-button" id="speakerButton">
+                                        <div class="speaker-icon">
+                                            <div class="speaker-cone"></div>
+                                            <div class="sound-waves">
+                                                <div class="wave wave-1"></div>
+                                                <div class="wave wave-2"></div>
+                                                <div class="wave wave-3"></div>
+                                            </div>
+                                        </div>
+                                    </button>
+                                    <p class="play-instruction">Clique no speaker para iniciar o vídeo</p>
+                                </div>
+                            </div>
+
+                            <div class="custom-controls" id="customControls">
+                                <div class="progress-container">
+                                    <div class="progress-bar-video">
+                                        <div class="progress-fill-video" id="progressFillVideo"></div>
+                                    </div>
+                                </div>
+                                <div class="controls-buttons">
+                                    <button class="control-btn" id="playPauseBtn">
+                                        <span class="play-icon">▶</span>
+                                        <span class="pause-icon" style="display: none;">⏸</span>
+                                    </button>
+                                    <div class="time-display">
+                                        <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+                                    </div>
+                                    <div class="volume-container">
+                                        <button class="control-btn" id="muteBtn">🔊</button>
+                                        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="1"
+                                            step="0.1" value="1">
+                                    </div>
+                                    <button class="control-btn" id="fullscreenBtn">⛶</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="video-description">
+                            <h3>🎯 Por que Empresas Estão Se Salvando da Extinção</h3>
+                            <p>Descubra as estratégias que empresários estão usando para se transformar em AI-Native e
+                                garantir a sobrevivência nos próximos 5 anos.</p>
+                        </div>
+                    </div>
+
+                    <h1 class="hero-title">
+                        <span class="highlight">85% dos negócios tradicionais</span><br>
+                        serão extintos por empresas<br>
+                        <span class="ai-text">AI-Native</span> nos próximos 5 anos
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        Descubra em 3 minutos se sua empresa está na lista de extinção<br>
+                        e receba um roteiro personalizado para se tornar <strong>AI-Native</strong>
+                    </p>
+
+                    <div class="cta-container">
+                        <button class="cta-button" id="startScan">
+                            <span class="button-text">🧬 INICIAR IA-DNA SCAN </span>
+                            <span class="button-subtext">Avaliação completa em 3 minutos</span>
+                        </button>
+                    </div>
+
+                    <div class="social-proof">
+                        <div class="proof-item">
+                            <span class="proof-number">2,847</span>
+                            <span class="proof-text">empresários já fizeram o teste</span>
+                        </div>
+                        <div class="proof-item">
+                            <span class="proof-number">94%</span>
+                            <span class="proof-text">descobriram riscos críticos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="dna-scanner">
+                        <div class="scanner-line"></div>
+                        <div class="dna-helix">
+                            <div class="helix-strand"></div>
+                            <div class="helix-strand"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="risk-section">
+            <div class="container">
+                <h2 class="section-title">Por que sua empresa pode estar em perigo?</h2>
+                <div class="risk-grid">
+                    <div class="risk-card">
+                        <div class="risk-icon">🏭</div>
+                        <h3>Processos Manuais Obsoletos</h3>
+                        <p>Enquanto você perde tempo com tarefas repetitivas, seus concorrentes AI-Native operam 24/7 com
+                            eficiência 10x superior</p>
+                    </div>
+                    <div class="risk-card">
+                        <div class="risk-icon">📊</div>
+                        <h3>Decisões Baseadas em "Achismos"</h3>
+                        <p>Empresas AI-Native usam dados em tempo real para tomar decisões precisas, enquanto você confia na
+                            intuição</p>
+                    </div>
+                    <div class="risk-card">
+                        <div class="risk-icon">💰</div>
+                        <h3>Custos Operacionais Insustentáveis</h3>
+                        <p>Seus custos com pessoal crescem enquanto empresas AI-Native reduzem 80-90% dos custos
+                            operacionais</p>
+                    </div>
+                    <div class="risk-card">
+                        <div class="risk-icon">⚡</div>
+                        <h3>Velocidade de Resposta Lenta</h3>
+                        <p>Clientes migram para concorrentes que respondem instantaneamente com IA, 24 horas por dia</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Urgência -->
+        <div class="urgency-section">
+            <div class="container">
+                <div class="urgency-content">
+                    <h2>O tempo está se esgotando</h2>
+                    <div class="countdown-visual">
+                        <div class="countdown-item">
+                            <span class="countdown-number">2024</span>
+                            <span class="countdown-label">Ano da virada</span>
+                        </div>
+                        <div class="countdown-arrow">→</div>
+                        <div class="countdown-item">
+                            <span class="countdown-number">2029</span>
+                            <span class="countdown-label">85% extintos</span>
+                        </div>
+                    </div>
+                    <p class="urgency-text">
+                        <strong>Você tem apenas 5 anos</strong> para se transformar em uma empresa AI-Native<br>
+                        ou assistir seus concorrentes dominarem seu mercado
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Solução -->
+        <div class="solution-section">
+            <div class="container">
+                <h2 class="section-title">O IA-DNA Scan revela exatamente onde você está vulnerável</h2>
+                <div class="solution-grid">
+                    <div class="solution-step">
+                        <div class="step-number">1</div>
+                        <h3>Diagnóstico Completo</h3>
+                        <p>Analisamos seu negócio usando os 70+ códigos FNW para identificar pontos críticos de
+                            vulnerabilidade</p>
+                    </div>
+                    <div class="solution-step">
+                        <div class="step-number">2</div>
+                        <h3>Cálculo de Risco</h3>
+                        <p>Receba sua pontuação de risco de extinção (0-100) e entenda os fatores que mais ameaçam seu
+                            negócio</p>
+                    </div>
+                    <div class="solution-step">
+                        <div class="step-number">3</div>
+                        <h3>Roteiro AI-Native</h3>
+                        <p>Plano personalizado com 3-5 passos prioritários para iniciar sua transformação imediatamente</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Depoimentos -->
+        <div class="testimonials-section">
+            <div class="container">
+                <h2 class="section-title">O que empresários estão descobrindo</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"Descobri que 90% dos meus processos poderiam ser automatizados. Já economizei 40 horas
+                                semanais implementando apenas 2 sugestões do roteiro."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <strong>Marina Santos</strong>
+                            <span>CEO, Agência de Marketing Digital</span>
+                        </div>
+                        <div class="risk-score">Risco: <span class="score-high">87/100</span></div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"O scan mostrou que minha concorrência AI-Native já estava capturando 60% do meu mercado.
+                                Agora sei exatamente como reagir."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <strong>Carlos Mendes</strong>
+                            <span>Diretor, Consultoria Financeira</span>
+                        </div>
+                        <div class="risk-score">Risco: <span class="score-critical">94/100</span></div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <p>"Pensei que estava inovando, mas meu score foi 78/100. O roteiro me abriu os olhos para o que
+                                realmente significa ser AI-Native."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <strong>Ana Oliveira</strong>
+                            <span>Fundadora, SaaS B2B</span>
+                        </div>
+                        <div class="risk-score">Risco: <span class="score-high">78/100</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Final Reforçado -->
+        <div class="final-cta-section">
+            <div class="container">
+                <div class="final-cta-content">
+                    <div class="warning-badge" style="margin-bottom: 30px;">
+                        <span class="warning-icon">🚨</span>
+                        <span>ÚLTIMA CHANCE: Não deixe sua empresa se tornar uma estatística</span>
+                    </div>
+
+                    <h2>Faça o IA-DNA Scan AGORA e descubra se sua empresa sobreviverá aos próximos 5 anos</h2>
+
+                    <p class="final-cta-subtitle">
+                        <strong>ATENÇÃO:</strong> Cada dia que passa sem conhecer seu nível de risco é um dia a menos para
+                        se preparar.<br>
+                        Empresas AI-Native estão capturando mercado AGORA, enquanto você lê isso.
+                    </p>
+
+                    <div class="urgency-indicators">
+                        <div class="urgency-item">
+                            <div class="urgency-icon">⏰</div>
+                            <div class="urgency-text">
+                                <strong>Apenas 3 minutos</strong><br>
+                                para descobrir seu futuro
+                            </div>
+                        </div>
+                        <div class="urgency-item">
+                            <div class="urgency-icon">🎯</div>
+                            <div class="urgency-text">
+                                <strong>Resultado imediato</strong><br>
+                                com roteiro personalizado
+                            </div>
+                        </div>
+                        <div class="urgency-item">
+                            <div class="urgency-icon">🆓</div>
+                            <div class="urgency-text">
+                                <strong>100% Gratuito</strong><br>
+                                sem pegadinhas
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cta-container">
+                        <button class="cta-button cta-button-large cta-final" id="startScanFinal">
+                            <span class="button-text">🧬 QUERO FAZER O IA-DNA SCAN AGORA</span>
+                            <span class="button-subtext">Antes que seja tarde demais para minha empresa</span>
+                        </button>
+                    </div>
+
+                    <div class="final-warning">
+                        <p><strong>⚠️ AVISO IMPORTANTE:</strong> Este diagnóstico pode revelar informações críticas sobre o
+                            futuro da sua empresa. Apenas continue se estiver preparado para tomar ações decisivas baseadas
+                            no resultado.</p>
+                    </div>
+
+                    <div class="guarantee">
+                        <div class="guarantee-icon">✅</div>
+                        <div class="guarantee-text">
+                            <strong>Garantia de Resultado</strong><br>
+                            Você receberá insights acionáveis ou seu tempo de volta
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal do Teste -->
+        <div class="modal-overlay" id="modalOverlay">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>IA-DNA Scan - Diagnóstico de Extinção</h3>
+                    <button class="modal-close" id="modalClose">×</button>
+                </div>
+                <div class="modal-content">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div class="question-container" id="questionContainer">
+                        <!-- Perguntas serão inseridas aqui pelo JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Resultado -->
+        <div class="modal-overlay" id="resultModalOverlay">
+            <div class="modal modal-result">
+                <div class="modal-header">
+                    <h3>Seu Resultado IA-DNA Scan</h3>
+                    <button class="modal-close" id="resultModalClose">×</button>
+                </div>
+                <div class="modal-content">
+                    <div class="result-container" id="resultContainer">
+                        <!-- Resultado será inserido aqui pelo JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            class IADNAScan {
+                constructor() {
+                    this.currentStep = 0;
+                    this.responses = {};
+                    this.questions = [
+                        {
+                            id: 'name',
+                            type: 'text',
+                            title: 'Qual é o seu nome completo?',
+                            placeholder: 'Ex: João Silva'
+                        },
+                        {
+                            id: 'position',
+                            type: 'text',
+                            title: 'Qual é o seu cargo na empresa?',
+                            placeholder: 'Ex: CEO, Diretor, Sócio, Gerente...'
+                        },
+                        {
+                            id: 'cnpj',
+                            type: 'text',
+                            title: 'Qual é o CNPJ da sua empresa?',
+                            placeholder: 'Ex: 12.345.678/0001-90 (opcional)'
+                        },
+                        {
+                            id: 'communication',
+                            type: 'select',
+                            title: 'Sua empresa utiliza WhatsApp ou Telegram para atendimento ao cliente?',
+                            options: [
+                                'Sim, usamos WhatsApp Business',
+                                'Sim, usamos Telegram Business',
+                                'Usamos ambos (WhatsApp e Telegram)',
+                                'Não, apenas telefone e e-mail',
+                                'Não fazemos atendimento digital'
+                            ]
+                        },
+                        {
+                            id: 'leadQualification',
+                            type: 'select',
+                            title: 'Como sua empresa faz a qualificação de leads atualmente?',
+                            options: [
+                                'Não fazemos qualificação estruturada',
+                                'Qualificação manual por telefone/e-mail',
+                                'Formulários básicos no site',
+                                'Sistema CRM com automação parcial',
+                                'Processo totalmente automatizado com IA'
+                            ]
+                        },
+                        {
+                            id: 'sector',
+                            type: 'select',
+                            title: 'Qual é o seu setor de atuação principal?',
+                            options: [
+                                'Indústria Têxtil',
+                                'Eventos Corporativos',
+                                'Saúde Integrativa',
+                                'Agência de Marketing',
+                                'Assessoria Previdenciária',
+                                'Consultoria Empresarial',
+                                'E-commerce',
+                                'SaaS/Tecnologia',
+                                'Educação',
+                                'Serviços Financeiros',
+                                'Varejo Físico',
+                                'Outros'
+                            ]
+                        },
+                        {
+                            id: 'sectorOther',
+                            type: 'text',
+                            title: 'Qual é o seu setor de atuação?',
+                            placeholder: 'Ex: Construção Civil, Advocacia, Medicina...',
+                            conditional: true,
+                            showWhen: 'sector',
+                            showValue: 'Outros'
+                        },
+                        {
+                            id: 'revenue',
+                            type: 'select',
+                            title: 'Qual o faturamento anual aproximado da sua empresa?',
+                            options: [
+                                'Até R$ 360.000 (Microempresa)',
+                                'R$ 360.001 a R$ 4.800.000 (Pequena)',
+                                'R$ 4.800.001 a R$ 300.000.000 (Média)',
+                                'Acima de R$ 300.000.000 (Grande)',
+                                'Prefiro não informar'
+                            ]
+                        },
+                        {
+                            id: 'challenge',
+                            type: 'textarea',
+                            title: 'Descreva brevemente sua principal dor ou desafio operacional atual:',
+                            placeholder: 'Ex: Muito tempo gasto em tarefas manuais, dificuldade para escalar, processos lentos...'
+                        },
+                        {
+                            id: 'automation',
+                            type: 'select',
+                            title: 'Qual o nível de automação e digitalização dos seus processos atuais?',
+                            options: [
+                                '1 - Quase tudo manual',
+                                '2 - Poucos processos digitalizados',
+                                '3 - Parcialmente digitalizado',
+                                '4 - Bem digitalizado',
+                                '5 - Altamente automatizado'
+                            ]
+                        }
+                    ];
+
+                    this.init();
+                }
+
+                init() {
+                    // Event listeners para abrir o modal
+                    document.getElementById('startScan').addEventListener('click', () => this.openModal());
+                    document.getElementById('startScanFinal').addEventListener('click', () => this.openModal());
+
+                    // Event listeners para fechar modais
+                    document.getElementById('modalClose').addEventListener('click', () => this.closeModal());
+                    document.getElementById('resultModalClose').addEventListener('click', () => this.closeResultModal());
+
+                    document.getElementById('modalOverlay').addEventListener('click', (e) => {
+                        if (e.target === e.currentTarget) this.closeModal();
+                    });
+
+                    document.getElementById('resultModalOverlay').addEventListener('click', (e) => {
+                        if (e.target === e.currentTarget) this.closeResultModal();
+                    });
+                }
+
+                openModal() {
+                    document.getElementById('modalOverlay').classList.add('active');
+                    this.currentStep = 0;
+                    this.responses = {};
+                    this.showQuestion();
+                }
+
+                closeModal() {
+                    document.getElementById('modalOverlay').classList.remove('active');
+                }
+
+                closeResultModal() {
+                    document.getElementById('resultModalOverlay').classList.remove('active');
+                }
+
+                showQuestion() {
+                    const question = this.questions[this.currentStep];
+
+                    // Verificar se é uma pergunta condicional que deve ser pulada
+                    if (question.conditional) {
+                        const dependentAnswer = this.responses[question.showWhen];
+                        if (dependentAnswer !== question.showValue) {
+                            // Pular esta pergunta
+                            if (this.currentStep < this.questions.length - 1) {
+                                this.currentStep++;
+                                this.showQuestion();
+                                return;
+                            } else {
+                                this.generateResult();
+                                return;
+                            }
+                        }
+                    }
+
+                    const container = document.getElementById('questionContainer');
+                    const progress = ((this.currentStep + 1) / this.questions.length) * 100;
+
+                    document.getElementById('progressFill').style.width = `${progress}%`;
+
+                    let inputHTML = '';
+
+                    if (question.type === 'select') {
+                        inputHTML = `
+                            <select class="question-select" id="currentInput">
+                                <option value="">Selecione uma opção...</option>
+                                ${question.options.map(option => `<option value="${option}">${option}</option>`).join('')}
+                            </select>`;
+                    } else if (question.type === 'textarea') {
+                        inputHTML = `<textarea class="question-input" id="currentInput" rows="4" placeholder="${question.placeholder || ''}"></textarea>`;
+                    } else {
+                        inputHTML = `<input type="text" class="question-input" id="currentInput" placeholder="${question.placeholder || ''}">`;
+                    }
+
+                    container.innerHTML = `
+                        <div class="question-title">${question.title}</div>
+                        ${inputHTML}
+                        <div class="question-buttons">
+                            ${this.currentStep > 0 ? '<button class="btn btn-secondary" onclick="iaDnaScan.previousQuestion()">Anterior</button>' : ''}
+                            <button class="btn btn-primary" onclick="iaDnaScan.nextQuestion()">
+                                ${this.currentStep === this.questions.length - 1 ? 'Finalizar Diagnóstico' : 'Próxima'}
+                            </button>
+                        </div>`;
+                }
+
+                nextQuestion() {
+                    const input = document.getElementById('currentInput');
+                    const currentQuestion = this.questions[this.currentStep];
+
+                    // Validação especial para CNPJ (opcional)
+                    if (currentQuestion.id === 'cnpj') {
+                        // CNPJ é opcional, pode prosseguir mesmo vazio
+                        this.responses[currentQuestion.id] = input.value.trim() || 'Não informado';
+                    } else {
+                        // Para outros campos, validação obrigatória
+                        if (!input.value.trim()) {
+                            alert('Por favor, responda a pergunta antes de continuar.');
+                            return;
+                        }
+                        this.responses[currentQuestion.id] = input.value.trim();
+                    }
+
+                    if (this.currentStep === this.questions.length - 1) {
+                        this.generateResult();
+                    } else {
+                        this.currentStep++;
+                        this.showQuestion();
+                    }
+                }
+
+                previousQuestion() {
+                    if (this.currentStep > 0) {
+                        this.currentStep--;
+                        this.showQuestion();
+                    }
+                }
+
+                async generateResult() {
+                    // Mostrar loading
+                    document.getElementById('questionContainer').innerHTML = `
+                        <div style="text-align: center; padding: 40px;">
+                            <div style="font-size: 2rem; margin-bottom: 20px;">🧬</div>
+                            <div style="font-size: 1.2rem; font-weight: 600; margin-bottom: 10px;">Analisando seu IA-DNA...</div>
+                            <div style="color: #666;">Calculando risco de extinção e gerando roteiro personalizado</div>
+                        </div>`;
+
+                    // Simular processamento por 3 segundos
+                    await new Promise(resolve => setTimeout(resolve, 3000));
+
+                    const riskScore = this.calculateRiskScore();
+
+                    this.closeModal();
+                    this.showResult(riskScore);
+                }
+
+                calculateRiskScore() {
+                    let score = 0;
+
+                    // Análise do setor (peso: 20)
+                    const sector = this.responses.sector;
+                    if (['Varejo Físico', 'Indústria Têxtil', 'Eventos Corporativos'].includes(sector)) {
+                        score += 20;
+                    } else if (['Agência de Marketing', 'Consultoria Empresarial', 'Educação'].includes(sector)) {
+                        score += 15;
+                    } else if (['SaaS/Tecnologia'].includes(sector)) {
+                        score += 5;
+                    } else {
+                        score += 12;
+                    }
+
+                    // Análise da automação (peso: 30)
+                    const automation = parseInt(this.responses.automation.charAt(0));
+                    if (automation <= 2) {
+                        score += 30;
+                    } else if (automation <= 3) {
+                        score += 20;
+                    } else if (automation <= 4) {
+                        score += 10;
+                    } else {
+                        score += 5;
+                    }
+
+                    // Análise da comunicação digital (peso: 15)
+                    const communication = this.responses.communication;
+                    if (communication.includes('Não fazemos atendimento digital')) {
+                        score += 15;
+                    } else if (communication.includes('apenas telefone e e-mail')) {
+                        score += 12;
+                    } else if (communication.includes('WhatsApp Business') || communication.includes('Telegram Business')) {
+                        score += 5;
+                    } else if (communication.includes('ambos')) {
+                        score += 3;
+                    }
+
+                    // Análise da qualificação de leads (peso: 15)
+                    const leadQual = this.responses.leadQualification;
+                    if (leadQual.includes('Não fazemos qualificação')) {
+                        score += 15;
+                    } else if (leadQual.includes('manual por telefone')) {
+                        score += 12;
+                    } else if (leadQual.includes('Formulários básicos')) {
+                        score += 8;
+                    } else if (leadQual.includes('CRM com automação')) {
+                        score += 4;
+                    } else if (leadQual.includes('totalmente automatizado')) {
+                        score += 1;
+                    }
+
+                    // Análise dos desafios operacionais (peso: 15)
+                    const challenge = this.responses.challenge.toLowerCase();
+                    const criticalWords = ['manual', 'lento', 'tempo', 'escalar', 'repetitivo', 'difícil', 'complexo'];
+                    const foundWords = criticalWords.filter(word => challenge.includes(word));
+                    score += Math.min(foundWords.length * 3, 15);
+
+                    // Fator aleatório para variação (peso: 10)
+                    score += Math.floor(Math.random() * 10);
+
+                    return Math.min(score, 100);
+                }
+
+                getRiskLevel(score) {
+                    if (score >= 85) return { level: 'critical', label: 'CRÍTICO', color: 'risk-critical' };
+                    if (score >= 70) return { level: 'high', label: 'ALTO', color: 'risk-high' };
+                    if (score >= 50) return { level: 'medium', label: 'MÉDIO', color: 'risk-medium' };
+                    return { level: 'low', label: 'BAIXO', color: 'risk-low' };
+                }
+
+                getRiskDescription(score, level) {
+                    if (level === 'critical') {
+                        return "🚨 ATENÇÃO MÁXIMA: Sua empresa está em risco iminente de extinção. Empresas AI-Native já estão dominando seu mercado e capturando seus clientes. Ação imediata é necessária para sobreviver.";
+                    } else if (level === 'high') {
+                        return "⚠️ RISCO ELEVADO: Sua empresa possui vulnerabilidades críticas que podem levar à extinção nos próximos 2-3 anos. É urgente iniciar a transformação AI-Native.";
+                    } else if (level === 'medium') {
+                        return "⚡ RISCO MODERADO: Sua empresa tem alguns pontos fortes, mas ainda possui gaps importantes. Você tem uma janela de oportunidade para se transformar antes que seja tarde.";
+                    } else {
+                        return "✅ RISCO CONTROLADO: Parabéns! Sua empresa já tem características AI-Native, mas ainda há espaço para otimização e crescimento exponencial.";
+                    }
+                }
+
+                showResult(riskScore) {
+                    const riskData = this.getRiskLevel(riskScore);
+                    const description = this.getRiskDescription(riskScore, riskData.level);
+
+                    const resultContainer = document.getElementById('resultContainer');
+
+                    resultContainer.innerHTML = `
+                        <div class="risk-score-display">
+                            <div class="risk-number ${riskData.color}">${riskScore}/100</div>
+                            <div class="risk-label ${riskData.color}">RISCO ${riskData.label}</div>
+                        </div>
+                        <div class="risk-description">${description}</div>
+                        <div style="margin-top: 30px;">
+                            <h3>🗺️ Próximos Passos Recomendados:</h3>
+                            <div style="text-align: left; margin-top: 20px;">
+                                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #00d4ff;">
+                                    <h4>1. Automatização de Processos Críticos</h4>
+                                    <p>Implemente assistentes virtuais com IA para atendimento ao cliente e automatize tarefas repetitivas.</p>
+                                </div>
+                                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #00d4ff;">
+                                    <h4>2. Inteligência de Dados Operacionais</h4>
+                                    <p>Implemente dashboards com IA para análise preditiva de métricas-chave do seu negócio.</p>
+                                </div>
+                                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #00d4ff;">
+                                    <h4>3. Transformação em Plataforma AI-Native</h4>
+                                    <p>Construa seu ecossistema completo AI-Native com integração de todos os sistemas.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="background: linear-gradient(45deg, #ff0080, #00d4ff); color: white; padding: 20px; border-radius: 12px; margin-top: 30px;">
+                            <h3>🚀 Pronto para se salvar da extinção?</h3>
+                            <p>Este foi apenas o diagnóstico inicial. Para implementar seu roteiro completo AI-Native:</p>
+                            <button class="cta-button" onclick="iaDnaScan.showFullProgram()" style="margin-top: 15px;">
+                                EU QUERO SER SALVO DA EXTINÇÃO
+                            </button>
+                        </div>`;
+
+                    document.getElementById('resultModalOverlay').classList.add('active');
+                }
+
+                getUrgencyMessage(riskLevel, riskScore) {
+                    if (riskLevel === 'critical') {
+                        return `⏰ *URGÊNCIA MÁXIMA:* Com ${riskScore}/100 de risco, sua empresa está em perigo iminente. Cada hora sem ação pode ser decisiva para a sobrevivência.`;
+                    } else if (riskLevel === 'high') {
+                        return `⚠️ *URGÊNCIA ALTA:* Com ${riskScore}/100 de risco, você tem pouco tempo para reagir. É essencial agir nas próximas semanas.`;
+                    } else if (riskLevel === 'medium') {
+                        return `⚡ *ATENÇÃO NECESSÁRIA:* Com ${riskScore}/100 de risco, você ainda tem uma janela de oportunidade, mas precisa agir nos próximos meses.`;
+                    } else {
+                        return `✅ *SITUAÇÃO CONTROLADA:* Com ${riskScore}/100 de risco, sua empresa está bem posicionada, mas sempre há espaço para otimização.`;
+                    }
+                }
+
+                showFullProgram() {
+                    const riskScore = this.calculateRiskScore();
+                    const riskData = this.getRiskLevel(riskScore);
+                    const sector = this.responses.sector === 'Outros' ? this.responses.sectorOther : this.responses.sector;
+                    const urgencyMessage = this.getUrgencyMessage(riskData.level, riskScore);
+
+                    const message = `🧬 *IA-DNA SCAN - RESULTADO CRÍTICO*
+
+    Olá! Sou *${this.responses.name}*, ${this.responses.position}, e acabei de fazer o IA-DNA Scan.
+
+    � *RESUL TADO ALARMANTE:*
+    Minha empresa tem *${riskScore}/100 pontos de risco de extinção* (Nível: ${riskData.label})
+
+    👤 *DADOS PESSOAIS:*
+    • Nome: ${this.responses.name}
+    • Cargo: ${this.responses.position}
+    • CNPJ: ${this.responses.cnpj || 'Não informado'}
+
+    � *DADOS DAD EMPRESA:*
+    • Setor: ${sector}
+    • Faturamento: ${this.responses.revenue}
+    • Nível de Automação: ${this.responses.automation}
+
+    💡 *PRINCIPAL DESAFIO ATUAL:*
+    ${this.responses.challenge}
+
+    🚨 *PRECISO DE AJUDA URGENTE PARA:*
+    • Implementar meu roteiro AI-Native personalizado
+    • Evitar que minha empresa seja extinta pela concorrência
+    • Transformar meus processos com IA antes que seja tarde
+
+    ${urgencyMessage}
+
+    Pode me ajudar a implementar as soluções AI-Native imediatamente?`;
+
+                    const encodedMessage = encodeURIComponent(message);
+                    const whatsappURL = `https://wa.me/5511911595028?text=${encodedMessage}`;
+
+                    window.open(whatsappURL, '_blank');
+
+                    setTimeout(() => {
+                        this.closeResultModal();
+                    }, 1000);
+                }
+            }
+
+            // Inicializar quando a página carregar
+            document.addEventListener('DOMContentLoaded', () => {
+                window.iaDnaScan = new IADNAScan();
+                initializeInteractiveVideo();
+            });
+
+            // Função para inicializar o vídeo HTML5 interativo
+            function initializeInteractiveVideo() {
+                const video = document.getElementById('interactiveVideo');
+                const overlay = document.getElementById('videoOverlay');
+                const speakerButton = document.getElementById('speakerButton');
+                const customControls = document.getElementById('customControls');
+                const playPauseBtn = document.getElementById('playPauseBtn');
+                const progressFillVideo = document.getElementById('progressFillVideo');
+                const currentTimeSpan = document.getElementById('currentTime');
+                const durationSpan = document.getElementById('duration');
+                const volumeSlider = document.getElementById('volumeSlider');
+                const muteBtn = document.getElementById('muteBtn');
+                const fullscreenBtn = document.getElementById('fullscreenBtn');
+                const progressBarVideo = document.querySelector('.progress-bar-video');
+
+                let isPlaying = false;
+                let wasMuted = false;
+
+                // Função para formatar tempo
+                function formatTime(seconds) {
+                    const minutes = Math.floor(seconds / 60);
+                    const secs = Math.floor(seconds % 60);
+                    return `${minutes}:${secs.toString().padStart(2, '0')}`;
+                }
+
+                // Botão speaker para iniciar o vídeo
+                speakerButton.addEventListener('click', () => {
+                    video.play();
+                    overlay.classList.add('hidden');
+                    isPlaying = true;
+                    updatePlayPauseButton();
+                });
+
+                // Play/Pause
+                playPauseBtn.addEventListener('click', () => {
+                    if (isPlaying) {
+                        video.pause();
+                    } else {
+                        video.play();
+                    }
+                });
+
+                // Eventos do vídeo
+                video.addEventListener('play', () => {
+                    isPlaying = true;
+                    updatePlayPauseButton();
+                });
+
+                video.addEventListener('pause', () => {
+                    isPlaying = false;
+                    updatePlayPauseButton();
+                });
+
+                video.addEventListener('loadedmetadata', () => {
+                    durationSpan.textContent = formatTime(video.duration);
+                });
+
+                video.addEventListener('timeupdate', () => {
+                    const progress = (video.currentTime / video.duration) * 100;
+                    progressFillVideo.style.width = `${progress}%`;
+                    currentTimeSpan.textContent = formatTime(video.currentTime);
+                });
+
+                // Função para atualizar botão play/pause
+                function updatePlayPauseButton() {
+                    const playIcon = playPauseBtn.querySelector('.play-icon');
+                    const pauseIcon = playPauseBtn.querySelector('.pause-icon');
+
+                    if (isPlaying) {
+                        playIcon.style.display = 'none';
+                        pauseIcon.style.display = 'inline';
+                    } else {
+                        playIcon.style.display = 'inline';
+                        pauseIcon.style.display = 'none';
+                    }
+                }
+
+                // Controle de progresso
+                progressBarVideo.addEventListener('click', (e) => {
+                    const rect = progressBarVideo.getBoundingClientRect();
+                    const clickX = e.clientX - rect.left;
+                    const width = rect.width;
+                    const percentage = clickX / width;
+                    video.currentTime = percentage * video.duration;
+                });
+
+                // Controle de volume
+                volumeSlider.addEventListener('input', (e) => {
+                    video.volume = e.target.value;
+                    updateMuteButton();
+                });
+
+                // Botão mute
+                muteBtn.addEventListener('click', () => {
+                    if (video.muted) {
+                        video.muted = false;
+                        video.volume = wasMuted ? 0.5 : volumeSlider.value;
+                    } else {
+                        wasMuted = video.volume;
+                        video.muted = true;
+                    }
+                    updateMuteButton();
+                });
+
+                // Função para atualizar botão mute
+                function updateMuteButton() {
+                    if (video.muted || video.volume === 0) {
+                        muteBtn.textContent = '🔇';
+                    } else if (video.volume < 0.5) {
+                        muteBtn.textContent = '🔉';
+                    } else {
+                        muteBtn.textContent = '🔊';
+                    }
+                }
+
+                // Fullscreen
+                fullscreenBtn.addEventListener('click', () => {
+                    if (video.requestFullscreen) {
+                        video.requestFullscreen();
+                    } else if (video.webkitRequestFullscreen) {
+                        video.webkitRequestFullscreen();
+                    } else if (video.msRequestFullscreen) {
+                        video.msRequestFullscreen();
+                    }
+                });
+
+                // Clique no vídeo para play/pause
+                video.addEventListener('click', () => {
+                    if (isPlaying) {
+                        video.pause();
+                    } else {
+                        video.play();
+                    }
+                });
+
+                // Teclas de atalho
+                document.addEventListener('keydown', (e) => {
+                    if (e.target.tagName.toLowerCase() !== 'input' && e.target.tagName.toLowerCase() !== 'textarea') {
+                        switch (e.code) {
+                            case 'Space':
+                                e.preventDefault();
+                                if (isPlaying) {
+                                    video.pause();
+                                } else {
+                                    video.play();
+                                }
+                                break;
+                            case 'ArrowLeft':
+                                e.preventDefault();
+                                video.currentTime = Math.max(0, video.currentTime - 10);
+                                break;
+                            case 'ArrowRight':
+                                e.preventDefault();
+                                video.currentTime = Math.min(video.duration, video.currentTime + 10);
+                                break;
+                            case 'ArrowUp':
+                                e.preventDefault();
+                                video.volume = Math.min(1, video.volume + 0.1);
+                                volumeSlider.value = video.volume;
+                                updateMuteButton();
+                                break;
+                            case 'ArrowDown':
+                                e.preventDefault();
+                                video.volume = Math.max(0, video.volume - 0.1);
+                                volumeSlider.value = video.volume;
+                                updateMuteButton();
+                                break;
+                            case 'KeyM':
+                                e.preventDefault();
+                                muteBtn.click();
+                                break;
+                            case 'KeyF':
+                                e.preventDefault();
+                                fullscreenBtn.click();
+                                break;
+                        }
+                    }
+                });
+
+                // Mostrar controles ao passar o mouse
+                const videoWrapper = document.querySelector('.video-wrapper');
+                let controlsTimeout;
+
+                videoWrapper.addEventListener('mouseenter', () => {
+                    customControls.style.opacity = '1';
+                    clearTimeout(controlsTimeout);
+                });
+
+                videoWrapper.addEventListener('mouseleave', () => {
+                    controlsTimeout = setTimeout(() => {
+                        if (isPlaying) {
+                            customControls.style.opacity = '0';
+                        }
+                    }, 2000);
+                });
+
+                videoWrapper.addEventListener('mousemove', () => {
+                    customControls.style.opacity = '1';
+                    clearTimeout(controlsTimeout);
+
+                    if (isPlaying) {
+                        controlsTimeout = setTimeout(() => {
+                            customControls.style.opacity = '0';
+                        }, 2000);
+                    }
+                });
+            }
+        </script>
+    </body>
+
+    </html>
